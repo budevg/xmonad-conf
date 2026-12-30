@@ -13,16 +13,11 @@ exo-open $SW/etc/xdg/autostart/xfsettingsd.desktop
 exo-open $SW/etc/xdg/autostart/xfce4-power-manager.desktop
 # xscreensaver -no-splash &
 # xfce4-panel &
-trayer --edge top \
-       --align right \
-       --SetDockType true \
-       --SetPartialStrut true \
-       --expand true \
-       --width 10 \
-       --transparent true \
-       --tint 0x191970 \
-       --height 17 \
-       --monitor primary &
+monitor_width=$(xrandr --listactivemonitors | awk '$1 == "0:" { split($3, size, "/"); print size[1]; exit }')
+tray_x=$(( ${monitor_width:-1920} - 12 * 16 ))
+stalonetray --geometry "12x1+${tray_x}+0" --grow-gravity NE --icon-gravity NE \
+            --icon-size 16 --slot-size 16x17 --window-strut top \
+            --transparent --tint-color '#191970' --tint-level 127 &
 nm-applet &
 xcompmgr -n &
 exo-open $SW/etc/xdg/autostart/polkit-gnome-authentication-agent-1.desktop
